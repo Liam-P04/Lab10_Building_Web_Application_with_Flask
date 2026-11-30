@@ -1,0 +1,17 @@
+body {
+ background-color: #F8F8F8;
+ font-family: Segoe UI;
+}
+
+header {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+}
+
+.brand-logo {
+ width: 56px;
+ height: 56px;
+ object-fit: contain;
+}
+

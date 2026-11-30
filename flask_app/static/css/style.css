@@ -1,0 +1,40 @@
+body {
+  background-color: #f8f8f8;
+  font-family: "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #8b0000;
+  color: #fff;
+  cursor: pointer;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #FFA500;
+}
+
+.input-field {
+  padding: 6px 8px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+form div {
+  margin-bottom: 10px;
+}
