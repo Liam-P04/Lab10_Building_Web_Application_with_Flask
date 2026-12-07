@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ topic.title }}</h1>
+  <p><span class="chip">{{ topic.topic_id }}</span> <span class="muted">{{ topic.dataset_name }}</span></p>
+  <form method="post" action="{{ url_for('run_analysis') }}">
+    {{ run_form.hidden_tag() }}{{ run_form.submit(class="btn", value="Run Analysis / Refresh Results") }}
+  </form>
+</div>
+
+{% if not results %}
+  <div class="card"><p>No results yet — click <b>Run Analysis</b> to generate statistics, graphs and animations.</p></div>
+{% else %}
+{% set m = results.meta %}
+<div class="grid">
+  <div class="stat"><span>Observations analysed</span><b>{{ m.n_final }}</b></div>
+  <div class="stat"><span>Selected subset</span><b class="small">{{ m.subset }}</b></div>
+  <div class="stat"><span>Statistics type</span><b class="small">{{ m.ddof_note }}</b></div>
+  <div class="stat"><span>Runtime (load→export)</span><b>{{ m.runtime_s }} s</b></div>
+</div>
+<p class="muted">Last generated: {{ m.generated_at }}. See the <a href="{{ url_for('data_view') }}">Dataset view</a> for the cleaning summary and data preview.</p>
+
+<div class="card">
+  <h2>Descriptive statistics &amp; distribution</h2>
+  <div class="scroll"><table class="table">
+    <tr><th>Variable</th><th>Count</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th><th>Skew</th><th>Range</th><th>IQR</th><th>IQR outliers</th></tr>
+    {% for v, d in results.descriptive.items() %}
+    <tr><td>{{ v }}</td><td>{{ d.count }}</td><td>{{ d.mean }}</td><td>{{ d.median }}</td><td>{{ d.std }}</td><td>{{ d.variance }}</td>
+        <td>{{ d.skewness }}</td><td>{{ d.range }}</td><td>{{ d.iqr }}</td><td>{{ d.outliers }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% for v, text in results.interpretations.items() if v not in ['correlation','groups'] %}<p class="note">{{ text }}</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>Correlation</h2>
+  <p>Pearson r = <b>{{ results.correlation.pearson }}</b>, Spearman ρ = <b>{{ results.correlation.spearman }}</b>
+     ({{ results.correlation.x }} vs {{ results.correlation.y }})</p>
+  <p class="note">{{ results.interpretations.correlation }}</p>
+</div>
+
+<div class="card">
+  <h2>Group comparison</h2>
+  <div class="scroll"><table class="table">
+    <tr><th>Group</th><th>n</th>{% for c in results.descriptive %}<th>{{ c }} (mean / median / SD)</th>{% endfor %}</tr>
+    {% for g, d in results.groups.items() %}
+    <tr><td>{{ g }}</td><td>{{ d.n }}</td>
+      {% for c in results.descriptive %}<td>{% if d[c] %}{{ d[c].mean }} / {{ d[c].median }} / {{ d[c].std }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table></div>
+  {% if results.interpretations.groups %}<p class="note">{{ results.interpretations.groups }}</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>Static graphs</h2>
+  <div class="imgs">
+    {% for f, q in [('graph1_histogram.png','Q1: How is the main variable distributed?'),
+                    ('graph2_boxplot.png','Q2: Do the groups differ?'),
+                    ('graph3_scatter.png','Q3: How are the two variables related?'),
+                    ('graph4_heatmap.png','Bonus: Which variables correlate?')] %}
+      <figure><img src="{{ url_for('protected_output', filename='static/' ~ f) }}" alt="{{ f }}"><figcaption>{{ q }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Animation 1 — Cumulative observation reveal</h2>
+  <p class="note">Each frame adds observations (frame variable = number of observations shown, ordered by the dataset index). Axes stay fixed.</p>
+  <iframe src="{{ url_for('protected_output', filename='animations/animation1_cumulative.html') }}" title="Animation 1"></iframe>
+</div>
+<div class="card">
+  <h2>Animation 2 — Distribution by group across ranges</h2>
+  <p class="note">Each frame is one range (bin) of the x variable; bars show counts per comparison group with fixed axes.</p>
+  <iframe src="{{ url_for('protected_output', filename='animations/animation2_distribution.html') }}" title="Animation 2"></iframe>
+</div>
+{% endif %}
+{% endblock %}

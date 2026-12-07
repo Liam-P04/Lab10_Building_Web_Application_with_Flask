@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>About / Methodology</h1>
+  <h3>Dataset</h3>
+  <p>{{ topic.dataset_name }} — <a href="{{ topic.dataset_url }}">{{ topic.dataset_url }}</a><br>License: {{ topic.license }}
+  {% if topic.synthetic %}<br><b>Disclosure:</b> this dataset is synthetic (documented by its provider).{% endif %}</p>
+  <h3>Processing steps</h3>
+  <ol><li>Load &amp; verify columns</li><li>Standardize numeric fields</li><li>Apply the unique filter</li>
+  <li>Clean (missing, duplicates, invalid values)</li><li>Analyze with NumPy</li><li>Visualize (3+ static graphs, 2 animations)</li>
+  <li>Present in protected Flask views</li><li>Export tables, graphs, animations</li></ol>
+  <h3>Unique filter</h3>
+  <ul>{% for f in topic.filters %}<li>{{ f.column }} {{ f.op }} {{ f.value }}</li>{% endfor %}</ul>
+  <h3>Application features</h3>
+  <p>Registration with hashed passwords, Flask-Login sessions, CSRF protection, protected research outputs, regenerate-analysis button.</p>
+  <h3>Limitations</h3>
+  <p>The available file contains one day of one-minute operational records. Battery power and grid
+  exchange are measured system variables, but the observations do not establish a separately
+  validated peak-shaving baseline or causal control effect. Peak-shaving interpretation is therefore
+  limited to associations between load, battery discharge, grid exchange, and SOC.</p>
+  <h3>Relationship to the IEEE paper</h3>
+  <p>The paper reports the same subset, definitions and numbers shown on the dashboard.</p>
+  <p class="muted">Foundation: Laboratory Activity 10 Flask application (acknowledge manual in the paper).</p>
+</div>
+{% endblock %}

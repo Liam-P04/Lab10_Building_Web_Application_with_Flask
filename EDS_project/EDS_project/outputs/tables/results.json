@@ -1,0 +1,175 @@
+{
+  "descriptive": {
+    "LOAD": {
+      "count": 1309,
+      "mean": 8.7457,
+      "median": 13.5239,
+      "std": 7.7934,
+      "variance": 60.7369,
+      "skewness": -0.1249,
+      "min": 0.0,
+      "max": 19.02,
+      "range": 19.02,
+      "q1": 0.0,
+      "q3": 16.8382,
+      "iqr": 16.8382,
+      "outlier_low_fence": -25.2573,
+      "outlier_high_fence": 42.0955,
+      "outliers": 0
+    },
+    "P_BAT": {
+      "count": 1309,
+      "mean": -0.7011,
+      "median": -0.3226,
+      "std": 4.0522,
+      "variance": 16.4203,
+      "skewness": -2.2663,
+      "min": -16.3,
+      "max": 12.2962,
+      "range": 28.5962,
+      "q1": -0.3226,
+      "q3": 0.6262,
+      "iqr": 0.9488,
+      "outlier_low_fence": -1.7458,
+      "outlier_high_fence": 2.0494,
+      "outliers": 354
+    },
+    "P_GRID": {
+      "count": 1309,
+      "mean": -5.0641,
+      "median": -1.2603,
+      "std": 7.1249,
+      "variance": 50.7637,
+      "skewness": -0.9904,
+      "min": -20.5733,
+      "max": 2.2996,
+      "range": 22.8728,
+      "q1": -10.9195,
+      "q3": 0.3226,
+      "iqr": 11.2421,
+      "outlier_low_fence": -27.7827,
+      "outlier_high_fence": 17.1858,
+      "outliers": 0
+    },
+    "SOC_REAL": {
+      "count": 1309,
+      "mean": 47.2711,
+      "median": 56.5153,
+      "std": 21.8313,
+      "variance": 476.6057,
+      "skewness": -0.8101,
+      "min": 10.0014,
+      "max": 73.2347,
+      "range": 63.2333,
+      "q1": 14.631,
+      "q3": 62.1307,
+      "iqr": 47.4996,
+      "outlier_low_fence": -56.6184,
+      "outlier_high_fence": 133.3801,
+      "outliers": 0
+    }
+  },
+  "correlation": {
+    "pearson": -0.1928,
+    "spearman": 0.0145,
+    "note": "Pearson measures linear association; Spearman (rank) is robust to outliers.",
+    "x": "P_BAT",
+    "y": "LOAD",
+    "strength": "very weak"
+  },
+  "groups": {
+    "Discharging": {
+      "n": 406,
+      "LOAD": {
+        "mean": 11.5609,
+        "median": 13.6654,
+        "std": 5.8947
+      },
+      "P_BAT": {
+        "mean": 2.199,
+        "median": 1.8976,
+        "std": 1.7424
+      },
+      "P_GRID": {
+        "mean": -7.0161,
+        "median": -2.1909,
+        "std": 6.9476
+      },
+      "SOC_REAL": {
+        "mean": 56.8002,
+        "median": 62.414,
+        "std": 18.0507
+      }
+    },
+    "Charging": {
+      "n": 903,
+      "LOAD": {
+        "mean": 7.4799,
+        "median": 0.0,
+        "std": 8.2038
+      },
+      "P_BAT": {
+        "mean": -2.0051,
+        "median": -0.3226,
+        "std": 4.1183
+      },
+      "P_GRID": {
+        "mean": -4.1865,
+        "median": 0.3226,
+        "std": 7.0323
+      },
+      "SOC_REAL": {
+        "mean": 42.9868,
+        "median": 55.1049,
+        "std": 22.036
+      }
+    }
+  },
+  "interpretations": {
+    "LOAD": "LOAD: mean 8.7457 vs median 13.5239 (difference -4.778); spread SD 7.7934, IQR 16.8382; distribution is roughly symmetric (skewness -0.1249). 0 IQR-rule outliers were flagged \u2014 they are unusual observations, not confirmed faults.",
+    "P_BAT": "P_BAT: mean -0.7011 vs median -0.3226 (difference -0.378); spread SD 4.0522, IQR 0.9488; distribution is left-skewed (skewness -2.2663). 354 IQR-rule outliers were flagged \u2014 they are unusual observations, not confirmed faults.",
+    "P_GRID": "P_GRID: mean -5.0641 vs median -1.2603 (difference -3.804); spread SD 7.1249, IQR 11.2421; distribution is left-skewed (skewness -0.9904). 0 IQR-rule outliers were flagged \u2014 they are unusual observations, not confirmed faults.",
+    "SOC_REAL": "SOC_REAL: mean 47.2711 vs median 56.5153 (difference -9.244); spread SD 21.8313, IQR 47.4996; distribution is left-skewed (skewness -0.8101). 0 IQR-rule outliers were flagged \u2014 they are unusual observations, not confirmed faults.",
+    "correlation": "P_BAT and LOAD show a very weak negative linear association (Pearson r = -0.1928, Spearman = 0.0145). Association does not prove causation.",
+    "groups": "Mean LOAD is 11.5609 for Discharging (n=406) and 7.4799 for Charging (n=903). Differences describe this sample only."
+  },
+  "meta": {
+    "topic_id": "GRD-04",
+    "title": "Battery Discharge and Load Behavior in a Grid-Connected PV EMS",
+    "dataset": "PV-Battery EMS Operational Dataset",
+    "subset": "Battery mode in ['Discharging', 'Charging']; SOC_REAL between [10, 90]",
+    "n_final": 1309,
+    "ddof_note": "Sample statistics (ddof=1)",
+    "generated_at": "2026-12-05 13:04:26",
+    "runtime_s": 2.388
+  },
+  "cleaning": {
+    "rows_loaded": 1440,
+    "conversion_failures": {
+      "LOAD": 0,
+      "P_BAT": 0,
+      "P_GRID": 0,
+      "SOC_REAL": 0,
+      "TIME": 0
+    },
+    "filter_steps": [
+      {
+        "rule": "Battery mode in ['Discharging', 'Charging']",
+        "rows_before": 1440,
+        "rows_after": 1428
+      },
+      {
+        "rule": "SOC_REAL between [10, 90]",
+        "rows_before": 1428,
+        "rows_after": 1309
+      }
+    ],
+    "rows_after_filter": 1309,
+    "rows_before_cleaning": 1309,
+    "missing_rows_removed": 0,
+    "duplicates_removed": 0,
+    "invalid_rows_flagged_and_removed": 0,
+    "final_rows": 1309,
+    "missing_rule": "Listwise deletion on analysis columns (no imputation)."
+  }
+}

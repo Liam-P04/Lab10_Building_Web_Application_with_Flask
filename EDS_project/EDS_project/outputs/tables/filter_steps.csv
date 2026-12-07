@@ -1,0 +1,3 @@
+rule,rows_before,rows_after
+"Battery mode in ['Discharging', 'Charging']",1440,1428
+"SOC_REAL between [10, 90]",1428,1309

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dataset{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Dataset &amp; Cleaning View</h1>
+  {% if not results %}
+    <p>No results yet.</p>
+    <form method="post" action="{{ url_for('run_analysis') }}">{{ run_form.hidden_tag() }}{{ run_form.submit(class="btn") }}</form>
+  {% else %}
+  <h3>Approved unique filter</h3>
+  <table class="table"><tr><th>Rule</th><th>Rows before</th><th>Rows after</th></tr>
+  {% for s in results.cleaning.filter_steps %}<tr><td>{{ s.rule }}</td><td>{{ s.rows_before }}</td><td>{{ s.rows_after }}</td></tr>{% endfor %}</table>
+  <h3>Cleaning summary</h3>
+  <table class="table">
+    <tr><td>Rows loaded</td><td>{{ results.cleaning.rows_loaded }}</td></tr>
+    <tr><td>Rows after filter</td><td>{{ results.cleaning.rows_after_filter }}</td></tr>
+    <tr><td>Missing-value rows removed</td><td>{{ results.cleaning.missing_rows_removed }}</td></tr>
+    <tr><td>Duplicates removed</td><td>{{ results.cleaning.duplicates_removed }}</td></tr>
+    <tr><td>Invalid values flagged &amp; removed</td><td>{{ results.cleaning.invalid_rows_flagged_and_removed }}</td></tr>
+    <tr><td>Conversion failures</td><td>{{ results.cleaning.conversion_failures }}</td></tr>
+    <tr><td><b>Final rows</b></td><td><b>{{ results.cleaning.final_rows }}</b></td></tr>
+  </table>
+  <p class="muted">Missing-value rule: {{ results.cleaning.missing_rule }}</p>
+  <h3>Comparison groups</h3>
+  <table class="table"><tr><th>Group</th><th>n</th></tr>
+  {% for g, v in results.groups.items() %}<tr><td>{{ g }}</td><td>{{ v.n }}</td></tr>{% endfor %}</table>
+  <h3>Cleaned-data preview (first 20 rows)</h3>
+  <div class="scroll">{{ preview|safe }}</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block content %}
+<div class="bubbles"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="card auth-card">
+  <h2>Sign in</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {% for f in [form.email, form.password] %}
+      <label>{{ f.label.text }}</label>{{ f(class="input") }}
+      {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+    {% endfor %}
+    {{ form.submit(class="btn full") }}
+  </form>
+  <p class="muted">No account? <a href="{{ url_for('register') }}">Sign up</a></p>
+</div>
+{% endblock %}
